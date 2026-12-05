@@ -1,5 +1,7 @@
 # VÓRTICE CERO · CORAZÓN DE HIERRO
 
+![Carátula oficial](VORTICE_CERO_CARATULA_HD.png)
+
 **Atari 8 bits (XL/XE, 64 KB) · V1.0 · © 2026 Tony C. Ware**
 
 1986. El futuro. La computadora JANUS, que controla la Iniciativa de Defensa Estratégica, ha enloquecido. Todo queda en manos del interceptor VÓRTICE CERO y su arma secreta: el VECTOR LÁSER.
@@ -15,6 +17,8 @@ Matamarcianos vertical de cinco fases, con SUPERTANQUE y RODAS II, desarrollado 
 - Fuentes completas y banco de trabajo Atari 8 bits.
 
 [Releases](https://github.com/OnRail76/Vortice-Cero/releases)
+
+[Atlas, memoria e instrucciones (PDF)](VORTICE_CERO_V1.0_atlas_memoria_instrucciones.pdf)
 
 ## Controles
 

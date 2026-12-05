@@ -1,0 +1,57 @@
+VÓRTICE CERO · CORAZÓN DE HIERRO  —  V1.0
+Atari 8 bits (XL/XE, 64 KB) · © 2026 Tony C. Ware
+===========================================================
+
+1986. El futuro. La computadora JANUS, que controla la Iniciativa de Defensa
+Estratégica, ha enloquecido. Todo queda en manos del prototipo de interceptor
+Vórtice Cero y de su arma secreta, el VECTOR LÁSER.
+Tu misión: destruye el ejército de Janus.
+
+CONTENIDO
+---------
+  VORTICE_CERO.xex   ejecutable (desde DOS o arrastrándolo al emulador)
+  VORTICE_CERO.atr   disco autoarrancable sin DOS (unidad 1)
+  VORTICE_CERO.car   cartucho AtariMax 1 Mbit (CAR tipo 41)
+  VORTICE_CERO_V1.0_atlas_memoria_instrucciones.pdf
+                     carátula, historia, instrucciones, atlas y memoria técnica
+  VORTICE_CERO_CARATULA_HD.png    carátula en alta resolución
+  VORTICE_CERO_musica_muestra.mp3 los temas de las cinco fases y del jefe
+  fuentes/           código fuente completo del juego
+  banco_de_trabajo/  banco de trabajo Atari 8 bits y arnés de pruebas del emulador
+
+CONTROLES
+---------
+  Joystick en el puerto 1: mover · botón: disparar · disparo en el título: empezar.
+  Truco: en el título, arriba, arriba, abajo, abajo  (invencible).
+
+CONSTRUIR DESDE LAS FUENTES
+---------------------------
+  Necesita cc65 (ca65/ld65) en el PATH, o la variable CC65 con su carpeta bin, y Python 3
+  con Pillow (y reportlab para el PDF).
+
+    cd fuentes
+    ./build.sh                       -> build/vortice_cero.xex
+    ./empaquetado/build_formatos.sh  -> build/vortice_cero.atr y build/vortice_cero.car
+    tools/prueba.sh                  -> además la compilación de prueba build/vc_prueba.xex
+    python3 doc/assets.py            -> imágenes del atlas (doc/img)
+    python3 doc/libro.py CARATULA.png SALIDA.pdf   -> el libro en PDF
+
+  Desde estas fuentes se obtienen exactamente los mismos .xex, .atr y .car que acompañan este paquete.
+
+ESTRUCTURA DE LAS FUENTES
+-------------------------
+  src/          motor en ensamblador 6502 (game.s), configuración de ld65, datos generados
+  gfx/          gráficos en texto: fases 1-5, sprites, jefes, logos
+  tools/        gen.py (datos), oleadas.py (enemigos), musica.py (música), mkxex.py, fixbr.py, prueba.sh
+  empaquetado/  cargadores y generadores del disco (ATR) y del cartucho (CAR)
+  doc/          generadores del atlas y del libro, imágenes y capturas
+  rescate/      desensamblado de la versión original rota (reensamblable byte a byte)
+  assets/       logo del título original
+
+BANCO DE TRABAJO
+----------------
+  banco_de_trabajo_atari8bits/  herramientas comunes (audio, gráficos, análisis, empaquetado,
+                                documentación, plantillas de motor)
+  arnes_emulador/               a8mon.py y a8render.py: controlan Atari800 7.2.1 desde su monitor
+                                (capturas por línea de barrido, volcados de memoria, perfiles);
+                                cap.py: guion de pruebas -> capturas PNG
